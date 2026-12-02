@@ -244,6 +244,13 @@ systemctl set-default graphical.target
 # mtime (= build time), never back to the deep past.
 touch /usr/lib/clock-epoch
 depmod -a "$(ls /lib/modules | head -1)" || true
+# rust-coreutils' touch panics under accounts-daemon; use GNU touch
+install -d /usr/lib/kakip/accounts-daemon-bin /etc/systemd/system/accounts-daemon.service.d
+ln -sf /usr/bin/gnutouch /usr/lib/kakip/accounts-daemon-bin/touch
+cat > /etc/systemd/system/accounts-daemon.service.d/kakip-gnu-touch.conf <<'UNIT'
+[Service]
+Environment=PATH=/usr/lib/kakip/accounts-daemon-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+UNIT
 sed -i -e "s/.*en_US.UTF-8.*/en_US.UTF-8 UTF-8/" /etc/locale.gen
 locale-gen >/dev/null 2>&1 || true
 update-locale LANG=en_US.UTF-8 || true
