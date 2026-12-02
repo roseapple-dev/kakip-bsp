@@ -182,6 +182,9 @@ enable=true
 view-only=false
 tls-cert='/home/ubuntu/.local/share/gnome-remote-desktop/tls.crt'
 tls-key='/home/ubuntu/.local/share/gnome-remote-desktop/tls.key'
+
+[org/gnome/desktop/input-sources]
+sources=[('xkb', 'us'), ('xkb', 'jp')]
 CONF
 cp /etc/dconf/db/local.d/00-kakip-desktop /etc/dconf/db/gdm.d/00-kakip-desktop
 dconf update || true
