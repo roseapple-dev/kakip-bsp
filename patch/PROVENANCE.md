@@ -10,6 +10,7 @@ patches are applied by `tools/build_modules.sh` (quilt-style `series`).
 | dir | Yocto recipe |
 |---|---|
 | mali-km/ | meta-rz-graphics kernel-module-mali_1.3.0.bb |
+| opencva/ | AI SDK v8.00 meta-rz-opencva opencv_%.bbappend (applied by tools/build_opencva.sh) |
 
 Every other component's AI SDK patches are now baked as commits into its
 roseapple-dev fork (Renesas authorship preserved) — no in-repo patch dir;

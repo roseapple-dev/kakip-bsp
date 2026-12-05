@@ -1,0 +1,25 @@
+OpenCVA on Kakip
+================
+
+/opt/opencva holds OpenCV 4.9.0 with the Renesas OpenCVA patches
+(AI SDK v8.00 meta-rz-opencva). Supported functions run on the DRP
+(/dev/drp1). Ubuntu's libopencv 4.10 in /usr/lib is a separate install;
+programs use OpenCVA only when built against /opt/opencva.
+
+C++:
+  g++ app.cpp -o app \
+    $(PKG_CONFIG_PATH=/opt/opencva/lib/pkgconfig pkg-config --cflags --libs opencv4) \
+    -Wl,-rpath,/opt/opencva/lib
+
+Python:
+  PYTHONPATH=/opt/opencva/lib/python3/dist-packages python3 app.py
+
+OpenCVA is on by default. If the arguments do not meet the DRP conditions,
+the CPU version runs and no error is reported.
+
+The DRP is shared with the HW video decoder. A call that finds the DRP busy
+throws cv::Error::OpenCVADRPConflict; call OCA_ConflictNotification(1) to
+fall back to the CPU instead. OCA_Activate() switches single functions on
+or off. Both are C++ only; the Python module does not export them.
+
+The user needs access to /dev/drp1 (group video).
