@@ -4,6 +4,7 @@ After=local-fs.target
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/resizerfs
+ExecStartPost=/usr/bin/systemctl disable resizerfs.service
 RemainAfterExit=yes
 [Install]
 WantedBy=multi-user.target
