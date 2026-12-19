@@ -251,6 +251,8 @@ cat > /etc/systemd/system/accounts-daemon.service.d/kakip-gnu-touch.conf <<'UNIT
 [Service]
 Environment=PATH=/usr/lib/kakip/accounts-daemon-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
 UNIT
+dpkg-divert --local --rename --divert /usr/bin/dd.uutils /usr/bin/dd
+ln -s gnudd /usr/bin/dd
 sed -i -e "s/.*en_US.UTF-8.*/en_US.UTF-8 UTF-8/" /etc/locale.gen
 locale-gen >/dev/null 2>&1 || true
 update-locale LANG=en_US.UTF-8 || true
